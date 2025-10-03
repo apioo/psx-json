@@ -1,7 +1,5 @@
 
-# Json
-
-## About
+# JSON
 
 Library which contains classes to handle JSON data. It implements the JSON patch
 and pointer specification and provides a simple JSON RPC server.
