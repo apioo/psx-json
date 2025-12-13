@@ -20,9 +20,11 @@
 
 namespace PSX\Json\Tests\Rpc;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PSX\Json\Rpc\Builder;
 use PSX\Json\Rpc\Exception\MethodNotFoundException;
+use Throwable;
 
 /**
  * BuilderTest
@@ -33,9 +35,7 @@ use PSX\Json\Rpc\Exception\MethodNotFoundException;
  */
 class BuilderTest extends TestCase
 {
-    /**
-     * @dataProvider callProvider
-     */
+    #[DataProvider('callProvider')]
     public function testCreateCall($method, $arguments, $id, $expect)
     {
         $return = (new Builder())->createCall($method, $arguments, $id);
@@ -43,7 +43,7 @@ class BuilderTest extends TestCase
         $this->assertJsonStringEqualsJsonString($expect, \json_encode($return));
     }
 
-    public function callProvider()
+    public static function callProvider(): array
     {
         return [
             ['foo', [1, 2], null, '{"jsonrpc":"2.0","method":"foo","params":[1,2],"id":null}'],
@@ -51,9 +51,7 @@ class BuilderTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider responseProvider
-     */
+    #[DataProvider('responseProvider')]
     public function testCreateResponse($result, $id, $expect)
     {
         $return = (new Builder())->createResponse($result, $id);
@@ -61,7 +59,7 @@ class BuilderTest extends TestCase
         $this->assertJsonStringEqualsJsonString($expect, \json_encode($return));
     }
 
-    public function responseProvider()
+    public static function responseProvider(): array
     {
         return [
             ['foo', null, '{"jsonrpc":"2.0","result":"foo","id":null}'],
@@ -69,17 +67,15 @@ class BuilderTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider errorProvider
-     */
-    public function testCreateError(\Throwable $exception, $id, $expect)
+    #[DataProvider('errorProvider')]
+    public function testCreateError(Throwable $exception, $id, $expect)
     {
         $return = (new Builder())->createError($exception, $id);
 
         $this->assertJsonStringEqualsJsonString($expect, \json_encode($return));
     }
 
-    public function errorProvider()
+    public static function errorProvider(): array
     {
         return [
             [new MethodNotFoundException('Method not found'), null, '{"jsonrpc":"2.0","error":{"code":-32601,"message":"Method not found"},"id":null}'],

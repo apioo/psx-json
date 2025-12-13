@@ -20,6 +20,7 @@
 
 namespace PSX\Json\Tests\Rpc;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PSX\Json\Rpc\Exception\InvalidRequestException;
 use PSX\Json\Rpc\Exception\MethodNotFoundException;
@@ -36,9 +37,7 @@ use stdClass;
  */
 class ServerTest extends TestCase
 {
-    /**
-     * @dataProvider invokeProvider
-     */
+    #[DataProvider('invokeProvider')]
     public function testInvoke($request, $expect, $callable)
     {
         $invoker = new Server($callable);

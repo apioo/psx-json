@@ -20,6 +20,7 @@
 
 namespace PSX\Json\Tests;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PSX\Json\Exception\JsonException;
 use PSX\Json\Patch;
@@ -33,9 +34,7 @@ use PSX\Json\Patch;
  */
 class PatchTest extends TestCase
 {
-    /**
-     * @dataProvider patchProvider
-     */
+    #[DataProvider('patchProvider')]
     public function testPatch($doc, $patch, $expected, $error, $comment)
     {
         $data = (new Patch($patch))->patch($doc);
@@ -47,14 +46,12 @@ class PatchTest extends TestCase
         }
     }
 
-    public function patchProvider()
+    public static function patchProvider(): array
     {
-        return $this->getTestCases(false);
+        return self::getTestCases(false);
     }
-    
-    /**
-     * @dataProvider patchErrorProvider
-     */
+
+    #[DataProvider('patchErrorProvider')]
     public function testPatchError($doc, $patch, $expected, $error, $comment)
     {
         $this->expectException(JsonException::class);
@@ -62,12 +59,12 @@ class PatchTest extends TestCase
         (new Patch($patch))->patch($doc);
     }
 
-    public function patchErrorProvider()
+    public static function patchErrorProvider(): array
     {
-        return $this->getTestCases(true);
+        return self::getTestCases(true);
     }
 
-    private function getTestCases($includeError)
+    private static function getTestCases($includeError): array
     {
         $tests  = json_decode(file_get_contents(__DIR__ . '/patch_tests.json'));
         $result = [];
