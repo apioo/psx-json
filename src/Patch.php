@@ -35,8 +35,14 @@ use PSX\Record\RecordInterface;
  */
 class Patch
 {
+    /**
+     * @var array<object>
+     */
     private array $operations;
 
+    /**
+     * @param array<object> $operations
+     */
     public function __construct(array $operations)
     {
         $this->operations = $operations;
@@ -45,7 +51,7 @@ class Patch
     /**
      * @throws PatchException
      */
-    public function patch($data)
+    public function patch(mixed $data): mixed
     {
         foreach ($this->operations as $operation) {
             $op    = $operation->op ?? null;
@@ -118,8 +124,9 @@ class Patch
 
     /**
      * @throws PatchException
+     * @param array<string> $parts
      */
-    protected function doOperation($data, array $parts, $op, $path, $value)
+    protected function doOperation(mixed $data, array $parts, mixed $op, mixed $path, mixed $value): mixed
     {
         if (count($parts) == 0) {
             if ($op == 'add' || $op == 'replace') {

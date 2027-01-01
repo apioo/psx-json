@@ -32,7 +32,7 @@ use PSX\Json\Parser;
  */
 class ParserTest extends TestCase
 {
-    public function testJsonEncode()
+    public function testJsonEncode(): void
     {
         $actual = Parser::encode(['foo' => 'bar', 'test' => self::class, 'path' => '/population']);
         $expect = '{"foo": "bar", "test": "PSX\\\\Json\\\\Tests\\\\ParserTest", "path": "/population"}';
@@ -40,28 +40,28 @@ class ParserTest extends TestCase
         $this->assertJsonStringEqualsJsonString($expect, $actual, $actual);
     }
 
-    public function testJsonDecode()
+    public function testJsonDecode(): void
     {
         $val = '{"foo":"bar"}';
 
         $this->assertEquals(['foo' => 'bar'], Parser::decode($val, true));
     }
 
-    public function testJsonDecodeAsArray()
+    public function testJsonDecodeAsArray(): void
     {
         $val = '{"foo":"bar"}';
 
         $this->assertEquals(['foo' => 'bar'], Parser::decodeAsArray($val));
     }
 
-    public function testJsonDecodeAsObject()
+    public function testJsonDecodeAsObject(): void
     {
         $val = '{"foo":"bar"}';
 
         $this->assertEquals((object) ['foo' => 'bar'], Parser::decodeAsObject($val));
     }
 
-    public function testJsonDecodeMalformed()
+    public function testJsonDecodeMalformed(): void
     {
         $this->expectException(\JsonException::class);
 
@@ -70,7 +70,7 @@ class ParserTest extends TestCase
         Parser::decode($val);
     }
 
-    public function testJsonDecodeControlCharacter()
+    public function testJsonDecodeControlCharacter(): void
     {
         $this->expectException(\JsonException::class);
 

@@ -64,12 +64,15 @@ class Comparator
         }
     }
 
-    protected static function isContainer($data): bool
+    protected static function isContainer(mixed $data): bool
     {
         return is_array($data) || $data instanceof \stdClass || $data instanceof RecordInterface;
     }
 
-    protected static function normalize($data): ?array
+    /**
+     * @return array<mixed>|null
+     */
+    protected static function normalize(mixed $data): ?array
     {
         if (is_array($data)) {
             return $data;

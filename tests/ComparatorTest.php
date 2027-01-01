@@ -33,7 +33,7 @@ use PSX\Record\Record;
  */
 class ComparatorTest extends TestCase
 {
-    public function testCompareArray()
+    public function testCompareArray(): void
     {
         $this->assertTrue(Comparator::compare([
         ], [
@@ -93,7 +93,7 @@ class ComparatorTest extends TestCase
         ], 'foo'));
     }
 
-    public function testCompareStdClass()
+    public function testCompareStdClass(): void
     {
         $this->assertTrue(Comparator::compare((object) [
         ], (object) [
@@ -153,7 +153,7 @@ class ComparatorTest extends TestCase
         ], 'foo'));
     }
 
-    public function testCompareRecord()
+    public function testCompareRecord(): void
     {
         $this->assertTrue(Comparator::compare(Record::fromArray([
         ]), Record::fromArray([

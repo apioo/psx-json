@@ -38,7 +38,7 @@ use stdClass;
 class ServerTest extends TestCase
 {
     #[DataProvider('invokeProvider')]
-    public function testInvoke($request, $expect, $callable)
+    public function testInvoke(string $request, string $expect, callable $callable): void
     {
         $invoker = new Server($callable);
         $actual  = $invoker->invoke(\json_decode($request));
@@ -46,6 +46,9 @@ class ServerTest extends TestCase
         $this->assertJsonStringEqualsJsonString($expect, \json_encode($actual));
     }
 
+    /**
+     * @return array<mixed>
+     */
     public static function invokeProvider(): array
     {
         return [

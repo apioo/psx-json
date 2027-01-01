@@ -34,8 +34,11 @@ use PSX\Json\Patch;
  */
 class PatchTest extends TestCase
 {
+    /**
+     * @param array<object> $patch
+     */
     #[DataProvider('patchProvider')]
-    public function testPatch($doc, $patch, $expected, $error, $comment)
+    public function testPatch(mixed $doc, array $patch, mixed $expected, ?string $error, string $comment): void
     {
         $data = (new Patch($patch))->patch($doc);
 
@@ -46,25 +49,37 @@ class PatchTest extends TestCase
         }
     }
 
+    /**
+     * @return array<mixed>
+     */
     public static function patchProvider(): array
     {
         return self::getTestCases(false);
     }
 
+    /**
+     * @param array<object> $patch
+     */
     #[DataProvider('patchErrorProvider')]
-    public function testPatchError($doc, $patch, $expected, $error, $comment)
+    public function testPatchError(mixed $doc, array $patch, mixed $expected, ?string $error, string $comment): void
     {
         $this->expectException(JsonException::class);
 
         (new Patch($patch))->patch($doc);
     }
 
+    /**
+     * @return array<mixed>
+     */
     public static function patchErrorProvider(): array
     {
         return self::getTestCases(true);
     }
 
-    private static function getTestCases($includeError): array
+    /**
+     * @return array<mixed>
+     */
+    private static function getTestCases(bool $includeError): array
     {
         $tests  = json_decode(file_get_contents(__DIR__ . '/patch_tests.json'));
         $result = [];

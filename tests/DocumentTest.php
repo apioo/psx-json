@@ -33,7 +33,7 @@ use PSX\Json\Exception\PointerException;
  */
 class DocumentTest extends TestCase
 {
-    public function testPointer()
+    public function testPointer(): void
     {
         $document = $this->fromFile(__DIR__ . '/test_a.json');
 
@@ -48,7 +48,7 @@ class DocumentTest extends TestCase
         $this->assertEquals('bar', $document->pointer('/object/foo'));
     }
 
-    public function testPointerNotExists()
+    public function testPointerNotExists(): void
     {
         $this->expectException(PointerException::class);
 
@@ -57,7 +57,7 @@ class DocumentTest extends TestCase
         $this->assertEquals(null, $document->pointer('/array/1'));
     }
 
-    public function testEquals()
+    public function testEquals(): void
     {
         $docA = $this->fromFile(__DIR__ . '/test_a.json');
         $docB = $this->fromFile(__DIR__ . '/test_b.json');
@@ -66,7 +66,7 @@ class DocumentTest extends TestCase
         $this->assertTrue($docA->equals($docA));
     }
 
-    public function testPatch()
+    public function testPatch(): void
     {
         $docA = $this->fromFile(__DIR__ . '/test_a.json');
         $docA->patch([
@@ -78,7 +78,7 @@ class DocumentTest extends TestCase
         $this->assertEquals((object) ['foo' => 'bar', 'bar' => 'bar'], $docA->pointer('/object'));
     }
 
-    public function testToString()
+    public function testToString(): void
     {
         $docA   = $this->fromFile(__DIR__ . '/test_a.json');
         $expect = file_get_contents(__DIR__ . '/test_a.json');
@@ -86,6 +86,9 @@ class DocumentTest extends TestCase
         $this->assertJsonStringEqualsJsonString($expect, $docA->toString());
     }
 
+    /**
+     * @return Document<mixed>
+     */
     private function fromFile(string $file): Document
     {
         return Document::from(json_decode(file_get_contents($file)));

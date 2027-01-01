@@ -34,6 +34,9 @@ use PSX\Record\RecordInterface;
 class Pointer
 {
     private string $path;
+    /**
+     * @var array<string>
+     */
     private array $parts;
 
     public function __construct(string $path)
@@ -47,6 +50,9 @@ class Pointer
         return $this->path;
     }
 
+    /**
+     * @return array<string>
+     */
     public function getParts(): array
     {
         return $this->parts;
@@ -93,6 +99,7 @@ class Pointer
 
     /**
      * @throws PointerException
+     * @return array<string>
      */
     private function parsePointer(string $path): array
     {

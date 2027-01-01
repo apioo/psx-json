@@ -66,6 +66,7 @@ class Parser
 
     /**
      * @throws \JsonException
+     * @return array<mixed>
      */
     public static function decodeAsArray(string $value): array
     {

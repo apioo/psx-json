@@ -36,13 +36,16 @@ use Throwable;
 class BuilderTest extends TestCase
 {
     #[DataProvider('callProvider')]
-    public function testCreateCall($method, $arguments, $id, $expect)
+    public function testCreateCall(string $method, mixed $arguments, ?int $id, string $expect): void
     {
         $return = (new Builder())->createCall($method, $arguments, $id);
 
         $this->assertJsonStringEqualsJsonString($expect, \json_encode($return));
     }
 
+    /**
+     * @return array<mixed>
+     */
     public static function callProvider(): array
     {
         return [
@@ -52,13 +55,16 @@ class BuilderTest extends TestCase
     }
 
     #[DataProvider('responseProvider')]
-    public function testCreateResponse($result, $id, $expect)
+    public function testCreateResponse(mixed $result, ?int $id, string $expect): void
     {
         $return = (new Builder())->createResponse($result, $id);
 
         $this->assertJsonStringEqualsJsonString($expect, \json_encode($return));
     }
 
+    /**
+     * @return array<mixed>
+     */
     public static function responseProvider(): array
     {
         return [
@@ -68,13 +74,16 @@ class BuilderTest extends TestCase
     }
 
     #[DataProvider('errorProvider')]
-    public function testCreateError(Throwable $exception, $id, $expect)
+    public function testCreateError(Throwable $exception, ?int $id, string $expect): void
     {
         $return = (new Builder())->createError($exception, $id);
 
         $this->assertJsonStringEqualsJsonString($expect, \json_encode($return));
     }
 
+    /**
+     * @return array<mixed>
+     */
     public static function errorProvider(): array
     {
         return [

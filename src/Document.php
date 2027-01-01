@@ -58,8 +58,9 @@ class Document extends Record
      * Executes patch operations on this document
      *
      * @throws Exception\PatchException
+     * @param array<object> $operations
      */
-    public function patch(array $operations)
+    public function patch(array $operations): void
     {
         $this->properties = (new Patch($operations))->patch($this->properties);
     }

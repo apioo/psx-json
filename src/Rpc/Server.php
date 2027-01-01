@@ -46,6 +46,9 @@ class Server
         $this->builder = new Builder();
     }
 
+    /**
+     * @return object|array<object>
+     */
     public function invoke(mixed $data, ?Context $context = null): object|array
     {
         try {
