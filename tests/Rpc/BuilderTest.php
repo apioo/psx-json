@@ -40,7 +40,7 @@ class BuilderTest extends TestCase
     {
         $return = (new Builder())->createCall($method, $arguments, $id);
 
-        $this->assertJsonStringEqualsJsonString($expect, \json_encode($return));
+        $this->assertJsonStringEqualsJsonString($expect, \json_encode($return, JSON_THROW_ON_ERROR));
     }
 
     /**
@@ -59,7 +59,7 @@ class BuilderTest extends TestCase
     {
         $return = (new Builder())->createResponse($result, $id);
 
-        $this->assertJsonStringEqualsJsonString($expect, \json_encode($return));
+        $this->assertJsonStringEqualsJsonString($expect, \json_encode($return, JSON_THROW_ON_ERROR));
     }
 
     /**
@@ -78,7 +78,7 @@ class BuilderTest extends TestCase
     {
         $return = (new Builder())->createError($exception, $id);
 
-        $this->assertJsonStringEqualsJsonString($expect, \json_encode($return));
+        $this->assertJsonStringEqualsJsonString($expect, \json_encode($return, JSON_THROW_ON_ERROR));
     }
 
     /**

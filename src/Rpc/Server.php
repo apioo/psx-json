@@ -35,13 +35,13 @@ use Throwable;
  */
 class Server
 {
-    private mixed $callable;
+    private Closure $callable;
     private bool $debug;
     private Builder $builder;
 
     public function __construct(callable $callable, bool $debug = false)
     {
-        $this->callable = $callable;
+        $this->callable = Closure::fromCallable($callable);
         $this->debug = $debug;
         $this->builder = new Builder();
     }
@@ -98,7 +98,7 @@ class Server
                 throw new InvalidRequestException('Provided id must be an integer or string');
             }
 
-            $return = call_user_func_array($this->callable, [$method, $params, $context]);
+            $return = ($this->callable)($method, $params, $context);
 
             return $this->builder->createResponse($return, $id);
         } catch (Throwable $e) {

@@ -20,7 +20,7 @@
 
 namespace PSX\Json;
 
-use InvalidArgumentException;
+use PSX\Json\Exception\PatchException;
 use PSX\Record\Record;
 
 /**
@@ -29,10 +29,7 @@ use PSX\Record\Record;
  * @author  Christoph Kappestein <christoph.kappestein@gmail.com>
  * @license http://www.apache.org/licenses/LICENSE-2.0
  * @link    https://phpsx.org
- * @template T
- * @extends \PSX\Record\Record<T>
- * @psalm-consistent-constructor
- * @psalm-consistent-templates
+ * @extends \PSX\Record\Record<mixed>
  */
 class Document extends Record
 {
@@ -62,7 +59,15 @@ class Document extends Record
      */
     public function patch(array $operations): void
     {
-        $this->properties = (new Patch($operations))->patch($this->properties);
+        $properties = (new Patch($operations))->patch($this->properties);
+        if (!is_array($properties)) {
+            throw new PatchException('Patched document must be an object or array');
+        }
+
+        $this->clear();
+        foreach ($properties as $key => $value) {
+            $this->put((string) $key, $value);
+        }
     }
 
     /**

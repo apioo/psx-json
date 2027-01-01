@@ -82,15 +82,19 @@ class DocumentTest extends TestCase
     {
         $docA   = $this->fromFile(__DIR__ . '/test_a.json');
         $expect = file_get_contents(__DIR__ . '/test_a.json');
+        $this->assertIsString($expect);
 
         $this->assertJsonStringEqualsJsonString($expect, $docA->toString());
     }
 
-    /**
-     * @return Document<mixed>
-     */
     private function fromFile(string $file): Document
     {
-        return Document::from(json_decode(file_get_contents($file)));
+        $json = file_get_contents($file);
+        $this->assertIsString($json);
+
+        $data = json_decode($json);
+        $this->assertInstanceOf(\stdClass::class, $data);
+
+        return Document::from($data);
     }
 }

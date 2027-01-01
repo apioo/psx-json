@@ -81,10 +81,17 @@ class PatchTest extends TestCase
      */
     private static function getTestCases(bool $includeError): array
     {
-        $tests  = json_decode(file_get_contents(__DIR__ . '/patch_tests.json'));
+        $json = file_get_contents(__DIR__ . '/patch_tests.json');
+        self::assertIsString($json);
+
+        $tests  = json_decode($json);
+        self::assertIsArray($tests);
+
         $result = [];
 
         foreach ($tests as $testCase) {
+            self::assertInstanceOf(\stdClass::class, $testCase);
+
             $error    = $testCase->error ?? null;
             $expected = $testCase->expected ?? null;
             $disabled = $testCase->disabled ?? null;

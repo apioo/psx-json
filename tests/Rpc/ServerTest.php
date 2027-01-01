@@ -43,7 +43,7 @@ class ServerTest extends TestCase
         $invoker = new Server($callable);
         $actual  = $invoker->invoke(\json_decode($request));
 
-        $this->assertJsonStringEqualsJsonString($expect, \json_encode($actual));
+        $this->assertJsonStringEqualsJsonString($expect, \json_encode($actual, JSON_THROW_ON_ERROR));
     }
 
     /**
@@ -55,28 +55,28 @@ class ServerTest extends TestCase
             'rpc call with positional parameters' => [
                 '{"jsonrpc": "2.0", "method": "subtract", "params": [42, 23], "id": 1}',
                 '{"jsonrpc": "2.0", "result": 19, "id": 1}',
-                function (string $method, array|stdClass|null $arguments) {
+                function (string $method, array $arguments) {
                     return $arguments[0] - $arguments[1];
                 }
             ],
             'rpc call with positional parameters reverse' => [
                 '{"jsonrpc": "2.0", "method": "subtract", "params": [23, 42], "id": 2}',
                 '{"jsonrpc": "2.0", "result": -19, "id": 2}',
-                function (string $method, array|stdClass|null $arguments) {
+                function (string $method, array $arguments) {
                     return $arguments[0] - $arguments[1];
                 }
             ],
             'rpc call with named parameters' => [
                 '{"jsonrpc": "2.0", "method": "subtract", "params": {"subtrahend": 23, "minuend": 42}, "id": 3}',
                 '{"jsonrpc": "2.0", "result": 19, "id": 3}',
-                function (string $method, array|stdClass|null $arguments) {
+                function (string $method, stdClass $arguments) {
                     return $arguments->minuend - $arguments->subtrahend;
                 }
             ],
             'rpc call with named parameters reverse' => [
                 '{"jsonrpc": "2.0", "method": "subtract", "params": {"minuend": 42, "subtrahend": 23}, "id": 4}',
                 '{"jsonrpc": "2.0", "result": 19, "id": 4}',
-                function (string $method, array|stdClass|null $arguments) {
+                function (string $method, stdClass $arguments) {
                     return $arguments->minuend - $arguments->subtrahend;
                 }
             ],

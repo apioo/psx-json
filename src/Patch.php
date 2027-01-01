@@ -156,7 +156,7 @@ class Patch
                     throw new PatchException('Property ' . $part . ' does not exist at /' . implode('/', $parts));
                 }
             } else {
-                throw new PatchException('Invalid path ' . $path);
+                throw new PatchException('Invalid path ' . (is_scalar($path) ? $path : ''));
             }
 
             return $data;
