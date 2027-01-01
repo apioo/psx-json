@@ -78,4 +78,10 @@ class ParserTest extends TestCase
 
         Parser::decode($val);
     }
+
+    public function testJsonDecodeFalse(): void
+    {
+        $this->assertFalse(Parser::decode('false'));
+        $this->assertFalse(Parser::decode('false', true));
+    }
 }

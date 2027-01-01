@@ -58,12 +58,7 @@ class Parser
      */
     public static function decode(string $value, bool $assoc = false): mixed
     {
-        $return = json_decode($value, $assoc, 512, JSON_THROW_ON_ERROR);
-        if ($return === false) {
-            throw new JsonException('Could not decode JSON');
-        }
-
-        return $return;
+        return json_decode($value, $assoc, 512, JSON_THROW_ON_ERROR);
     }
 
     /**
