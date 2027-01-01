@@ -23,7 +23,9 @@ namespace PSX\Json\Tests;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PSX\Json\Exception\JsonException;
+use PSX\Json\Exception\PatchException;
 use PSX\Json\Patch;
+use PSX\Record\Record;
 
 /**
  * PatchTest
@@ -112,5 +114,38 @@ class PatchTest extends TestCase
         }
 
         return $result;
+    }
+
+    #[DataProvider('replaceMissingProvider')]
+    public function testReplaceMissing(mixed $doc, string $path): void
+    {
+        $this->expectException(PatchException::class);
+
+        (new Patch([(object) ['op' => 'replace', 'path' => $path, 'value' => 'foo']]))->patch($doc);
+    }
+
+    /**
+     * @return array<mixed>
+     */
+    public static function replaceMissingProvider(): array
+    {
+        return [
+            'array' => [['a'], '/1'],
+            'array append key' => [['a'], '/-'],
+            'object' => [(object) ['a' => 1], '/b'],
+            'nested object' => [(object) ['a' => (object) []], '/a/b'],
+            'record' => [Record::fromArray(['a' => 1]), '/b'],
+            'scalar parent' => [(object) ['a' => 'bar'], '/a/b'],
+        ];
+    }
+
+    public function testReplaceNullValue(): void
+    {
+        $patch = new Patch([(object) ['op' => 'replace', 'path' => '/a', 'value' => 'foo']]);
+
+        $this->assertEquals(['a' => 'foo'], (array) $patch->patch((object) ['a' => null]));
+        $record = $patch->patch(Record::fromArray(['a' => null]));
+        $this->assertInstanceOf(Record::class, $record);
+        $this->assertEquals('foo', $record->get('a'));
     }
 }

@@ -212,4 +212,17 @@ class ComparatorTest extends TestCase
             'bar' => 'foo',
         ]), 'foo'));
     }
+
+    public function testCompareNullValues(): void
+    {
+        $this->assertTrue(Comparator::compare(['a' => null], ['a' => null]));
+        $this->assertTrue(Comparator::compare((object) ['a' => null], (object) ['a' => null]));
+        $this->assertTrue(Comparator::compare(Record::fromArray(['a' => null]), Record::fromArray(['a' => null])));
+        $this->assertTrue(Comparator::compare(Record::fromArray(['a' => null]), (object) ['a' => null]));
+
+        $this->assertFalse(Comparator::compare(['a' => null], ['b' => null]));
+        $this->assertFalse(Comparator::compare(['a' => null], ['a' => false]));
+        $this->assertFalse(Comparator::compare(Record::fromArray(['a' => null]), Record::fromArray([])));
+        $this->assertFalse(Comparator::compare(Record::fromArray(['a' => null]), Record::fromArray(['b' => null])));
+    }
 }

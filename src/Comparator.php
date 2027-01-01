@@ -49,7 +49,7 @@ class Comparator
             }
 
             foreach ($leftFields as $key => $value) {
-                if (isset($rightFields[$key])) {
+                if (array_key_exists($key, $rightFields)) {
                     if (!self::compare($value, $rightFields[$key])) {
                         return false;
                     }
@@ -79,7 +79,12 @@ class Comparator
         } elseif ($data instanceof \stdClass) {
             return (array) $data;
         } elseif ($data instanceof RecordInterface) {
-            return $data->getAll();
+            $fields = [];
+            foreach ($data->keySet() as $key) {
+                $fields[$key] = $data->get($key);
+            }
+
+            return $fields;
         } else {
             return null;
         }

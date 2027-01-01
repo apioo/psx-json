@@ -178,6 +178,8 @@ class Patch
                 } elseif ($op === 'replace') {
                     if (array_key_exists($part, $data)) {
                         $data[$part] = $value;
+                    } else {
+                        throw new PatchException('Property ' . $part . ' does not exist at /' . implode('/', $parts));
                     }
                 } elseif ($op === 'remove') {
                     if (array_key_exists($part, $data)) {
@@ -197,6 +199,8 @@ class Patch
                 } elseif ($op === 'replace') {
                     if (property_exists($data, $part)) {
                         $data->$part = $value;
+                    } else {
+                        throw new PatchException('Property ' . $part . ' does not exist at /' . implode('/', $parts));
                     }
                 } elseif ($op === 'remove') {
                     if (property_exists($data, $part)) {
@@ -213,6 +217,8 @@ class Patch
                 } elseif ($op === 'replace') {
                     if ($data->containsKey($part)) {
                         $data->put($part, $value);
+                    } else {
+                        throw new PatchException('Property ' . $part . ' does not exist at /' . implode('/', $parts));
                     }
                 } elseif ($op === 'remove') {
                     if ($data->containsKey($part)) {
@@ -222,6 +228,8 @@ class Patch
                     }
                 }
             }
+        } elseif ($op === 'replace') {
+            throw new PatchException('Property ' . $part . ' does not exist at /' . implode('/', $parts));
         }
 
         return $data;
