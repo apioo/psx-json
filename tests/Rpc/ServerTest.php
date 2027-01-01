@@ -46,6 +46,39 @@ class ServerTest extends TestCase
         $this->assertJsonStringEqualsJsonString($expect, \json_encode($actual, JSON_THROW_ON_ERROR));
     }
 
+    #[DataProvider('invokeProvider')]
+    public function testInvokeAsync(string $request, string $expect, callable $callable): void
+    {
+        $invoker = new Server($callable);
+        $data    = \json_decode($request);
+        $results = iterator_to_array($invoker->invokeAsync($data));
+        $actual  = is_array($data) && count($data) > 0 ? $results : $results[0];
+
+        $this->assertJsonStringEqualsJsonString($expect, \json_encode($actual, JSON_THROW_ON_ERROR));
+    }
+
+    public function testInvokeAsyncIsLazy(): void
+    {
+        $calls = [];
+        $invoker = new Server(function (string $method) use (&$calls) {
+            $calls[] = $method;
+            return $method;
+        });
+
+        $generator = $invoker->invokeAsync([
+            (object) ['jsonrpc' => '2.0', 'method' => 'foo', 'id' => 1],
+            (object) ['jsonrpc' => '2.0', 'method' => 'bar', 'id' => 2],
+        ]);
+
+        $this->assertSame([], $calls);
+
+        $generator->current();
+        $this->assertSame(['foo'], $calls);
+
+        $generator->next();
+        $this->assertSame(['foo', 'bar'], $calls);
+    }
+
     /**
      * @return array<mixed>
      */

@@ -21,6 +21,7 @@
 namespace PSX\Json\Rpc;
 
 use Closure;
+use Generator;
 use PSX\Json\Rpc\Exception\InvalidRequestException;
 use stdClass;
 use Throwable;
@@ -73,7 +74,29 @@ class Server
         }
     }
 
-    private function execute(mixed $data, ?Context $context = null): object
+    /**
+     * Same as invoke but yields every response as soon as it is available, so
+     * that a framework can stream the results. Requests of a batch are executed
+     * one after another, each one only when the next response is requested.
+     *
+     * A non-empty batch yields one response per request, which the caller needs
+     * to wrap into a JSON array. Every other payload, including an empty batch,
+     * yields exactly one response object
+     *
+     * @return Generator<int, object|array<object>>
+     */
+    public function invokeAsync(mixed $data, ?Context $context = null): Generator
+    {
+        if (is_array($data) && count($data) > 0) {
+            foreach ($data as $row) {
+                yield $this->execute($row, $context);
+            }
+        } else {
+            yield $this->invoke($data, $context);
+        }
+    }
+
+    private function execute(mixed $data,?Context $context = null): object
     {
         $id = null;
 
